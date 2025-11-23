@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'home_page.dart';
+import 'pages/home_page.dart';
 
 void main() {
   runApp(const BloodDonationApp());
@@ -11,10 +11,13 @@ class BloodDonationApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Blood Donation App',
-      theme: ThemeData(primarySwatch: Colors.red),
-      home: const HomePage(),
       debugShowCheckedModeBanner: false,
+      title: "Blood Donation App",
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.red),
+        useMaterial3: true,
+      ),
+      home: const HomePage(),
     );
   }
 }
