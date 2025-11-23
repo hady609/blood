@@ -17,14 +17,26 @@ class _HomePageState extends State<HomePage> {
   TextEditingController controller = TextEditingController();
   String name = "";
 
+  // Online images (cup/drop removed)
+  final String topImage =
+      "https://images.unsplash.com/photo-1584515933487-779824d29309?w=800";
+
+  final String hospitalImage =
+      "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=800";
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text("Blood Donation App")),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
         child: Column(
           children: [
+            // Top image (kept)
+            Image.network(topImage, height: 180, fit: BoxFit.cover),
+
+            const SizedBox(height: 20),
+
             TextField(
               controller: controller,
               decoration: const InputDecoration(
@@ -32,6 +44,7 @@ class _HomePageState extends State<HomePage> {
                 border: OutlineInputBorder(),
               ),
             ),
+
             const SizedBox(height: 20),
 
             DropdownButtonFormField(
@@ -52,9 +65,19 @@ class _HomePageState extends State<HomePage> {
                 });
               },
             ),
-            const SizedBox(height: 20),
+
+            const SizedBox(height: 25),
+
+            // ❌ Removed the cup/drop image here
 
             ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 40, vertical: 14),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12)),
+              ),
               onPressed: () {
                 setState(() {
                   name = controller.text;
@@ -70,8 +93,16 @@ class _HomePageState extends State<HomePage> {
                   ),
                 );
               },
-              child: const Text("Continue"),
+              child: const Text(
+                "Continue",
+                style: TextStyle(fontSize: 18, color: Colors.white),
+              ),
             ),
+
+            const SizedBox(height: 30),
+
+            // Bottom image (kept)
+            Image.network(hospitalImage, height: 100),
           ],
         ),
       ),
