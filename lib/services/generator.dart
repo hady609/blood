@@ -1,20 +1,20 @@
 import 'dart:math';
 
 class Generator {
-  final List<String> hospitals = [
-    "Saint George Hospital",
-    "City Medical Center",
-    "Rafic Hariri Hospital",
-    "Beirut General Hospital",
-    "Red Cross Center",
-    "Mount Lebanon Hospital",
-    "Al Zahraa Hospital",
-    "Rasoul Aazam Hospital"
+  final List<String> centers = [
+    "Beirut College School",
+    "Saint Joseph School",
+    "Antonine School",
+    "Mount Lebanon School",
+    "Rafic Hariri School",
+    "Red Cross School",
+    "American Community School",
+    "Collège Notre Dame"
   ];
 
   final Random random = Random();
 
-  String getHospital() => hospitals[random.nextInt(hospitals.length)];
+  String getCenter() => centers[random.nextInt(centers.length)];
 
   String getTime() {
     final hour = random.nextInt(12) + 1;

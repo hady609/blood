@@ -17,23 +17,21 @@ class HomePageState extends State<HomePage> {
 
   final TextEditingController nameController = TextEditingController();
   final TextEditingController ageController = TextEditingController();
-  String? bloodType;
+  final TextEditingController amountController = TextEditingController();
 
-  Map<String, String>? currentSlot;
+  Map<String, String>? currentDonation;
 
-  final List<String> bloodTypes = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"];
-
-  void generateSlot() {
-    if (_formKey.currentState!.validate() && bloodType != null) {
+  void generateDonation() {
+    if (_formKey.currentState!.validate()) {
       setState(() {
-        currentSlot = {
+        currentDonation = {
           "name": nameController.text,
           "age": ageController.text,
-          "blood": bloodType!,
-          "hospital": generator.getHospital(),
+          "amount": amountController.text,
+          "center": generator.getCenter(),
           "time": generator.getTime(),
         };
-        history.add(currentSlot!);
+        history.add(currentDonation!);
       });
     }
   }
@@ -49,14 +47,23 @@ class HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Blood Donation"),
-        backgroundColor: Colors.red,
+        title: const Text("Money Donation"),
+        backgroundColor: Colors.green[700],
         centerTitle: true,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
           children: [
+            // Motivational speech before donation
+            const Text(
+              "Your contribution matters! Even a small donation can make a big difference in someone's life. 💚",
+              style: TextStyle(fontSize: 16),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 20),
+
+            // Form for user input
             Form(
               key: _formKey,
               child: Column(
@@ -67,7 +74,8 @@ class HomePageState extends State<HomePage> {
                       labelText: "Name",
                       border: OutlineInputBorder(),
                     ),
-                    validator: (value) => value!.isEmpty ? "Enter name" : null,
+                    validator: (value) =>
+                        value!.isEmpty ? "Enter your name" : null,
                   ),
                   const SizedBox(height: 10),
                   TextFormField(
@@ -78,30 +86,27 @@ class HomePageState extends State<HomePage> {
                     ),
                     keyboardType: TextInputType.number,
                     validator: (value) =>
-                        value!.isEmpty ? "Enter age" : null,
+                        value!.isEmpty ? "Enter your age" : null,
                   ),
                   const SizedBox(height: 10),
-                  DropdownButtonFormField<String>(
+                  TextFormField(
+                    controller: amountController,
                     decoration: const InputDecoration(
-                      labelText: "Blood Type",
+                      labelText: "Donation Amount (USD)",
                       border: OutlineInputBorder(),
                     ),
-                    items: bloodTypes
-                        .map((bt) =>
-                            DropdownMenuItem(value: bt, child: Text(bt)))
-                        .toList(),
-                    onChanged: (val) => setState(() => bloodType = val),
+                    keyboardType: TextInputType.number,
                     validator: (value) =>
-                        value == null ? "Select blood type" : null,
+                        value!.isEmpty ? "Enter donation amount" : null,
                   ),
                   const SizedBox(height: 20),
                   ElevatedButton(
-                    onPressed: generateSlot,
+                    onPressed: generateDonation,
                     style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.red,
+                        backgroundColor: Colors.green[700],
                         padding: const EdgeInsets.symmetric(
                             horizontal: 30, vertical: 15)),
-                    child: const Text("Generate Slot"),
+                    child: const Text("Donate"),
                   ),
                   const SizedBox(height: 20),
                   ElevatedButton(
@@ -116,7 +121,9 @@ class HomePageState extends State<HomePage> {
               ),
             ),
             const SizedBox(height: 30),
-            if (currentSlot != null)
+
+            // Display donation card with thank you message
+            if (currentDonation != null)
               Card(
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(15)),
@@ -126,15 +133,35 @@ class HomePageState extends State<HomePage> {
                   child: Column(
                     children: [
                       Text(
-                        currentSlot!["name"]!,
-                        style: const TextStyle(
-                            fontSize: 22, fontWeight: FontWeight.bold),
+                        "Thank you for your donation! 💚",
+                        style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.green[700]),
+                        textAlign: TextAlign.center,
                       ),
-                      Text("Age: ${currentSlot!["age"]}"),
-                      Text("Blood Type: ${currentSlot!["blood"]}"),
                       const SizedBox(height: 10),
-                      Text("Hospital: ${currentSlot!["hospital"]}"),
-                      Text("Time: ${currentSlot!["time"]}"),
+                      Text(
+                        "Name: ${currentDonation!["name"]}",
+                        style: const TextStyle(fontSize: 16),
+                      ),
+                      Text(
+                        "Age: ${currentDonation!["age"]}",
+                        style: const TextStyle(fontSize: 16),
+                      ),
+                      Text(
+                        "Donation Amount: \$${currentDonation!["amount"]}",
+                        style: const TextStyle(fontSize: 16),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        "Donation Center: ${currentDonation!["center"]}",
+                        style: const TextStyle(fontSize: 16),
+                      ),
+                      Text(
+                        "Scheduled Time: ${currentDonation!["time"]}",
+                        style: const TextStyle(fontSize: 16),
+                      ),
                     ],
                   ),
                 ),

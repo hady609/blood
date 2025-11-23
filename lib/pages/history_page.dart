@@ -9,24 +9,25 @@ class HistoryPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("History"),
-        backgroundColor: Colors.red,
+        title: const Text("Donation History"),
+        backgroundColor: Colors.green[700],
         centerTitle: true,
       ),
       body: ListView.builder(
         padding: const EdgeInsets.all(16),
         itemCount: history.length,
         itemBuilder: (context, index) {
-          final slot = history[index];
+          final donation = history[index];
           return Card(
             margin: const EdgeInsets.symmetric(vertical: 8),
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
             elevation: 3,
             child: ListTile(
-              title: Text("${slot["name"]} (${slot["blood"]})"),
+              title: Text(
+                  "${donation["name"]} donated \$${donation["amount"]}"),
               subtitle: Text(
-                  "Age: ${slot["age"]}\nHospital: ${slot["hospital"]}\nTime: ${slot["time"]}"),
+                  "Age: ${donation["age"]}\nCenter: ${donation["center"]}\nTime: ${donation["time"]}"),
             ),
           );
         },

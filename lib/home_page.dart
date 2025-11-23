@@ -52,7 +52,7 @@ class _HomePageState extends State<HomePage> {
                 border: OutlineInputBorder(),
                 labelText: "Select Blood Group",
               ),
-              value: selectedBloodGroup,
+              initialValue: selectedBloodGroup,
               items: bloodGroups.map((group) {
                 return DropdownMenuItem(
                   value: group,
